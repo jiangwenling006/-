@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社区核心技能训练营宣传海报</title>
+    <style>
+        /* 核心变量与配色 (高级暗黑科技风) */
+        :root {
+            --bg-color: #050508;
+            --card-bg: rgba(20, 20, 25, 0.6);
+            --text-main: #e0e6ed;
+            --text-highlight: #ffcc00;
+            --accent-blue: #00f2fe;
+            --accent-green: #4facfe;
+            --accent-orange: #ff8c00;
+            --border-glow: rgba(0, 242, 254, 0.2);
+            --font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-family);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 细微的几何网格与动感背景纹理 */
+        .background-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(0, 242, 254, 0.05), transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(255, 140, 0, 0.03), transparent 40%),
+                linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 50px 50px, 50px 50px;
+            z-index: -1;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* ==============================
+           主题模块: 26年就业大趋势
+           ============================== */
+        .trends-section {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        /* 文字流光动画 */
+        @keyframes shine {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .trends-main-header {
+            background: linear-gradient(90deg, var(--accent-blue), #fff, var(--accent-green), var(--accent-blue));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 3.5em;
+            margin: 0 0 10px;
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+            letter-spacing: 2px;
+            animation: shine 4s linear infinite;
+        }
+
+        .trends-subtitle {
+            font-size: 1.8em;
+            color: var(--text-highlight);
+            margin: 0 0 50px;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .trends-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        /* 毛玻璃卡片设计 */
+        .trend-card {
+            background-color: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: left;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .trend-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 15px 40px rgba(0, 242, 254, 0.15);
+        }
+
+        .trend-card h3 {
+            font-size: 2.2em;
+            color: #fff;
+            margin-top: 0;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .trend-card h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 4px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--accent-blue), transparent);
+            transition: width 0.3s ease;
+        }
+
+        .trend-card:hover h3::after {
+            width: 100%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+        }
+
+        .trend-card .sub-header {
+            color: var(--text-highlight);
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: block;
+            font-size: 1.1em;
+        }
+
+        .trend-card p {
+            line-height: 1.8;
+            font-size: 1.05em;
+            color: #aeb5bc;
+            margin: 0 0 15px;
+        }
+
+        /* 特殊配色微调 */
+        .trend-card.ai { border-color: rgba(255, 215, 0, 0.3); }
+        .trend-card.ai:hover { border-color: rgba(255, 215, 0, 0.8); box-shadow: 0 15px 40px rgba(255, 215, 0, 0.15); }
+        .trend-card.ai h3::after { background: linear-gradient(90deg, #ffd700, transparent); }
+
+        .trend-card.sales { border-color: rgba(255, 140, 0, 0.3); }
+        .trend-card.sales:hover { border-color: rgba(255, 140, 0, 0.8); box-shadow: 0 15px 40px rgba(255, 140, 0, 0.15); }
+        .trend-card.sales h3::after { background: linear-gradient(90deg, var(--accent-orange), transparent); }
+
+        /* ==============================
+           主标题与 Offer 模块
+           ============================== */
+        .offer-header {
+            text-align: center;
+            margin-bottom: 80px;
+            padding-top: 40px;
+            position: relative;
+        }
+        
+        .offer-header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 20%; right: 20%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-blue), var(--accent-green), transparent);
+        }
+
+        .offer-header h1 {
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 3em;
+            margin: 0 0 15px;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+        }
+
+        .offer-header p {
+            font-size: 1.4em;
+            color: #fff;
+            margin: 0;
+            letter-spacing: 1px;
+            background: rgba(0, 242, 254, 0.1);
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 30px;
+            border: 1px solid rgba(0, 242, 254, 0.3);
+        }
+
+        /* ==============================
+           学长导师卡片模块
+           ============================== */
+        .mentors-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .mentor-card {
+            background-color: var(--card-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--border-glow);
+            border-radius: 25px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 发光装饰角 */
+        .mentor-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 150px; height: 150px;
+            background: radial-gradient(circle at top left, rgba(0, 242, 254, 0.15), transparent 70%);
+            pointer-events: none;
+        }
+
+        .mentor-card.haoyuan:hover, .mentor-card.yibo:hover, .mentor-card.xifeng:hover { 
+            border-color: rgba(0, 242, 254, 0.6); 
+            box-shadow: 0 0 40px rgba(0, 242, 254, 0.15); 
+            transform: translateY(-5px);
+        }
+
+        .mentor-card.awen:hover { 
+            border-color: rgba(255, 140, 0, 0.6); 
+            box-shadow: 0 0 40px rgba(255, 140, 0, 0.15); 
+            transform: translateY(-5px);
+        }
+
+        /* 头像模块 */
+        .mentor-figure {
+            grid-column: 1;
+            text-align: center;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .mentor-avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 4px solid var(--accent-blue);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.4), inset 0 0 10px rgba(0,0,0,0.5);
+            object-fit: cover;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background-color: #1a1a24;
+        }
+
+        .mentor-card:hover .mentor-avatar {
+            transform: scale(1.08) rotate(2deg);
+            box-shadow: 0 0 35px rgba(0, 242, 254, 0.6);
+        }
+
+        .mentor-caption {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+            border-radius: 30px;
+            padding: 8px 25px;
+            color: #000;
+            font-weight: 800;
+            font-size: 1.1em;
+            display: inline-block;
+            margin-top: -15px; /* 向上偏移产生叠加层次感 */
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.3);
+            letter-spacing: 1px;
+        }
+        
+        /* 阿文学长的特殊配色 */
+        .mentor-card.awen .mentor-avatar { border-color: var(--accent-orange); box-shadow: 0 0 25px rgba(255, 140, 0, 0.4); }
+        .mentor-card.awen:hover .mentor-avatar { box-shadow: 0 0 35px rgba(255, 140, 0, 0.6); }
+        .mentor-card.awen .mentor-caption { background: linear-gradient(135deg, var(--accent-orange), #ff6a00); color: #fff; box-shadow: 0 5px 15px rgba(255, 140, 0, 0.3); }
+        .mentor-card.awen::before { background: radial-gradient(circle at top left, rgba(255, 140, 0, 0.15), transparent 70%); }
+
+        /* 信息模块 */
+        .mentor-info {
+            grid-column: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .mentor-info h2 {
+            font-size: 2.2em;
+            color: #fff;
+            margin-top: 0;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .mentor-tagline {
+            color: var(--text-highlight);
+            font-weight: 600;
+            margin-bottom: 25px;
+            font-size: 1.2em;
+            display: block;
+        }
+
+        .mentor-key-points {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .mentor-key-points li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 18px;
+            line-height: 1.6;
+            font-size: 1.05em;
+            color: #b9c1cb;
+            transition: color 0.3s ease;
+        }
+        
+        .mentor-key-points li:hover {
+            color: #fff;
+        }
+
+        .mentor-key-points li strong {
+            color: #fff;
+        }
+
+        .mentor-key-points li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+            font-size: 1.2em;
+            top: -2px;
+        }
+        
+        .mentor-card.awen .mentor-key-points li::before { color: var(--accent-orange); }
+
+        /* 阿文学长的 Timeline 高级卡片化布局 */
+        .timeline-group {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            border-left: 2px dashed rgba(255, 140, 0, 0.4);
+            padding-left: 30px;
+            margin-left: 10px;
+            margin-top: 10px;
+        }
+
+        .timeline-stage {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 140, 0, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-stage:hover {
+            background: rgba(255, 140, 0, 0.05);
+            border-color: rgba(255, 140, 0, 0.5);
+            transform: translateX(5px);
+        }
+
+        .timeline-stage::before {
+            content: '';
+            position: absolute;
+            left: -37px;
+            top: 25px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--accent-orange);
+            box-shadow: 0 0 15px var(--accent-orange), 0 0 0 4px rgba(255, 140, 0, 0.2);
+        }
+
+        .timeline-stage h3 {
+            color: #fff;
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 1.25em;
+            display: inline-block;
+            border-bottom: 2px solid var(--accent-orange);
+            padding-bottom: 5px;
+        }
+
+        .timeline-stage p {
+            margin: 6px 0;
+            font-size: 1em;
+            line-height: 1.6;
+            color: #aeb5bc;
+            display: flex;
+            align-items: center;
+        }
+        
+        .timeline-stage p::before {
+            content: '';
+            display: inline-block;
+            width: 6px; height: 6px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        /* 响应式布局调整 */
+        @media (max-width: 950px) {
+            .mentor-card {
+                grid-template-columns: 1fr;
+                padding: 30px;
+                gap: 30px;
+                text-align: center;
+            }
+            .mentor-figure {
+                grid-column: 1;
+            }
+            .mentor-info {
+                grid-column: 1;
+            }
+            .mentor-key-points li { text-align: left; }
+            .timeline-group { text-align: left; }
+            .trends-main-header { font-size: 2.5em; line-height: 1.3; }
+            .trends-subtitle { font-size: 1.3em; }
+            .offer-header h1 { font-size: 2.2em; line-height: 1.3; }
+            .offer-header p { font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 动态背景层 -->
+    <div class="background-effects"></div>
+    
+    <div class="container">
+        <!-- ==============================
+             主题: 26年就业大趋势
+             ============================== -->
+        <header class="trends-section">
+            <h1 class="trends-main-header">26年后的就业大趋势</h1>
+            <p class="trends-subtitle">三大核心值钱技能</p>
+            
+            <div class="trends-grid">
+                <article class="trend-card ai">
+                    <h3>AI 领域</h3>
+                    <p class="sub-header">大学不教AI！更不会带你用前沿AI技能找到工作。</p>
+                    <p>2026-2030万亿级别的AI市场会催生上万个百万年薪的工作。会用AI的新势力，代替不会用AI的老员工成为必然趋势。</p>
+                </article>
+                
+                <article class="trend-card self-media">
+                    <h3>自媒体领域</h3>
+                    <p class="sub-header">大学不教新媒体！更不会带你用流量搞钱。</p>
+                    <p>这是普通出身的孩子最能接近经济独立的技能。每年都有无数低学历偏门的同学靠着新媒体专精技能，成功挤进大厂。</p>
+                </article>
+                
+                <article class="trend-card sales">
+                    <h3>销售领域</h3>
+                    <p class="sub-header">大学不讲销售！但无数商业大佬从这一项起家。</p>
+                    <p>销售自己，销售产品，学会把自己的价值成功卖出去。每个财富自由者必备的技能，也是对自己口才和高情商的大幅升级。</p>
+                </article>
+            </div>
+        </header>
+
+        <!-- ==============================
+             主 Offer 标题
+             ============================== -->
+        <section class="offer-header">
+            <h1>训练营要逼着你学会以下全部</h1>
+            <p>「13大核心技能实战营 + 13节实习准备直播」+ 拿到一份高价值 Offer</p>
+        </section>
+
+        <!-- ==============================
+             学长导师卡片
+             ============================== -->
+        <main class="mentors-grid">
+            
+            <!-- 浩源学长 -->
+            <section class="mentor-card haoyuan">
+                <figure class="mentor-figure">
+                    <img src="photo头像浩源学长.jpg" alt="浩源学长的头像" class="mentor-avatar">
+                    <figcaption class="mentor-caption">浩源 - 自媒体训练营</figcaption>
+                </figure>
+                <div class="mentor-info">
+                    <h2>浩源学长</h2>
+                    <p class="mentor-tagline">三年自媒体创作者 | 个人独立运营50w粉丝账号，变现超百万</p>
+                    <ul class="mentor-key-points">
+                        <li><strong>顶层设计与传播逻辑：</strong>深入探讨为什么会被关注、账号精准搭建、底层传播逻辑、账号定位与内容生态规划。</li>
+                        <li><strong>黄金内容搭建生产线：</strong>打造爆款内容的创作逻辑与文案撰写、新内容与新表现形式的完美结合、建立专属选题库与全平台发布机制。</li>
+                        <li><strong>运营与商业化全链路：</strong>专业数据复盘与标准化精细运营、打通商业化变现机制、全流程起号SOP与全平台分发规划。</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 一博学长 -->
+            <section class="mentor-card yibo">
+                <figure class="mentor-figure">
+                    <img src="photo头像一博学长.png" alt="一博学长的头像" class="mentor-avatar">
+                    <figcaption class="mentor-caption">一博学长 - 销售训练营</figcaption>
+                </figure>
+                <div class="mentor-info">
+                    <h2>一博学长</h2>
+                    <p class="mentor-tagline">销冠导师 | 用销售一项技能，在大学期间狂赚100w的男人</p>
+                    <ul class="mentor-key-points">
+                        <li><strong>销售本质的深度解构：</strong>穿透客户需求表象，直击转化核心，熟练掌握高转化率的销售漏斗管理。</li>
+                        <li><strong>底层逻辑 + 高阶心法：</strong>打破传统推销思维，构建不可复制的个人销售核心竞争力。</li>
+                        <li><strong>精准获客方法论：</strong>拒绝盲目拓客，掌握高效、精准锁定高质量目标意向客户的秘诀。</li>
+                        <li><strong>私域流量运营阵地：</strong>从零打造标准化的私域运营体系，实现客户留存与高频复购。</li>
+                        <li><strong>实战案例深度拆解：</strong>手把手拆解并复制成功的标杆项目，打通从接触到成交的完整路径。</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 锡峰学长 (西风) -->
+            <section class="mentor-card xifeng">
+                <figure class="mentor-figure">
+                    <img src="photo头像锡峰学长.jpg" alt="锡峰学长的头像" class="mentor-avatar">
+                    <figcaption class="mentor-caption">锡峰学长 (西风) - AI实战</figcaption>
+                </figure>
+                <div class="mentor-info">
+                    <h2>锡峰学长 (西风)</h2>
+                    <p class="mentor-tagline">浙江大学计算机科班出身 | 前沿AI产品创业者</p>
+                    <ul class="mentor-key-points">
+                        <li><strong>AI工具全景实战地图：</strong>国内外最先进主流AI工具的注册、无障碍使用与进阶调教指南。</li>
+                        <li><strong>AI + 自媒体提效矩阵：</strong>学会用AI工具全面重构自媒体内容生产线，实现降本增效。</li>
+                        <li><strong>AI + 编程跨界开发：</strong>打破技术壁垒，带你零基础上手智能代码开发与辅助编程。</li>
+                        <li><strong>AI 能力硬核进阶：</strong>深入掌握 MCP / Skills / Agent 等高级智能体实操应用。</li>
+                        <li><strong>AI + 专业课赋能学习：</strong>搭建个人专属AI知识库，辅助大学专业学习与个人终身成长。</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 阿文学长 -->
+            <section class="mentor-card awen">
+                <figure class="mentor-figure">
+                    <img src="photo头像阿文学长.jpg" alt="阿文学长的头像" class="mentor-avatar">
+                    <figcaption class="mentor-caption">阿文学长 - 职场护航</figcaption>
+                </figure>
+                <div class="mentor-info">
+                    <h2>阿文学长</h2>
+                    <p class="mentor-tagline">在杭资深行业HR | 知名高企人力资源专家</p>
+                    
+                    <div class="timeline-group">
+                        <article class="timeline-stage">
+                            <h3>突围启航 (3月)</h3>
+                            <p>认知破局 / 消除信息差 / 高薪专业趋势深度调研</p>
+                            <p>行业全景调研 / 目标公司背调 / 科学的调研思路拆解</p>
+                        </article>
+                        
+                        <article class="timeline-stage">
+                            <h3>实战收割 (4-6月)</h3>
+                            <p>核心岗位分析 / 招聘需求拆解 / 精准寻岗投递</p>
+                            <p>高薪简历精修 / 简历分类差异化包装 / 自我陈述完美优化</p>
+                            <p>面试全通关攻略 / 沟通策略与心理强化</p>
+                            <p>面试 1v1 模拟精修 / 笔试实操秘籍 / Offer 终极谈判与薪资博弈</p>
+                            <p>无坑入职指引 / 劳动合同签署避坑 / 实习证明开具指南</p>
+                            <p>实习期深度复盘 / 职场初期的心态建设与高压职场守则</p>
+                        </article>
+                        
+                        <article class="timeline-stage">
+                            <h3>跃迁聚变 (7-9月)</h3>
+                            <p>高质量人脉赞助 / 掌握向上管理艺术 / 高效精准的工作汇报</p>
+                            <p>职场有效社交 / 突发公关事件处理 / 个人特别包装策略</p>
+                            <p>个人职场品牌IP搭建 / 打造不可替代的职场影响力</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</body>
+</html>
